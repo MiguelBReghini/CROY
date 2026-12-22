@@ -208,6 +208,7 @@ h1 { max-width: 710px; margin-bottom: 13px; font: 500 clamp(36px, 5vw, 54px)/1.0
 .character-details span { padding: 4px 6px; border-radius: 4px; background: #ffffff09; color: #c7c1b8; font-size: 9px; }
 .card-footer { gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #ffffff0d; color: #817c75; font-size: 9px; }
 .card-footer a { color: #a7c39f; }
+.card-footer-actions { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .card-footer button { padding: 0; border: 0; background: transparent; color: #c9b18f; font-size: 9px; }
 .card-footer button:hover, .card-footer a:hover { text-decoration: underline; }
 .empty-state { display: flex; min-height: 250px; flex-direction: column; align-items: center; justify-content: center; padding: 35px 20px 50px; border: 1px dashed #39352f; border-radius: 9px; text-align: center; }

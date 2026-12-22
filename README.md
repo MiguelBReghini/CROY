@@ -35,9 +35,11 @@ na pasta `dist`. Execute `npm test` para rodar os testes das regras mecânicas.
 Crie uma conta ou entre para salvar e carregar as fichas no MongoDB. Cada conta
 tem um documento de armazenamento próprio; sessões usam cookie `HttpOnly` e as
 senhas são protegidas com `scrypt`, nunca guardadas em texto puro. Use
-**Exportar cópia** para baixar um arquivo JSON; **Restaurar cópia JSON** mescla
-fichas sem substituir as que já existem. O conteúdo existente no `localStorage`
-não é importado automaticamente. Depois de entrar, use **Importar deste
+**Exportar cópia** para baixar um JSON de todas as fichas ou **Exportar JSON**
+no cartão de um agente para salvar somente aquela ficha. Use **Restaurar cópia
+JSON** para recuperar os arquivos; a importação mescla fichas sem substituir as
+que já existem. O conteúdo existente no `localStorage` não é importado
+automaticamente. Depois de entrar, use **Importar deste
 navegador** para mesclar explicitamente as fichas locais com as da conta; as
 fichas com identificadores já existentes não são sobrescritas.
 

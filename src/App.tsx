@@ -55,6 +55,7 @@ import {
 import { createCharacterBackup, loadCharacterStore, parseCharacterBackup } from "./storage";
 import type {
   AttributeKey,
+  CharacterBackup,
   CharacterStore,
   ItemType,
   MechanicalEffect,
@@ -363,6 +364,16 @@ function alignCurrentResources(
   }
 
   return { ...next, resources };
+}
+
+function downloadJsonBackup(backup: CharacterBackup, filename: string): void {
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const downloadUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = downloadUrl;
+  anchor.download = filename;
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
 }
 
 function App() {
@@ -699,16 +710,32 @@ function App() {
   function exportBackup() {
     try {
       const backup = createCharacterBackup(store);
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-      const downloadUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = downloadUrl;
-      anchor.download = `ordem-paranormal-${new Date().toISOString().slice(0, 10)}.json`;
-      anchor.click();
-      URL.revokeObjectURL(downloadUrl);
+      downloadJsonBackup(backup, `ordem-paranormal-${new Date().toISOString().slice(0, 10)}.json`);
       setNotice("Cópia de segurança baixada.");
     } catch (error) {
       setStorageError(error instanceof Error ? error.message : "Não foi possível exportar a cópia de segurança.");
+    }
+  }
+
+  function exportCharacter(character: OrderCharacter) {
+    try {
+      const backup = createCharacterBackup({
+        version: 2,
+        characters: [character],
+        archivedCharacters: [],
+      });
+      const safeName = character.name
+        .trim()
+        .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
+        .replace(/\s+/g, "-")
+        .slice(0, 80) || "agente";
+      downloadJsonBackup(
+        backup,
+        `ordem-paranormal-${safeName}-${new Date().toISOString().slice(0, 10)}.json`,
+      );
+      setNotice(`JSON de ${character.name} baixado. Use “Restaurar cópia JSON” para recuperá-lo.`);
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : "Não foi possível exportar esta ficha.");
     }
   }
 
@@ -2015,7 +2042,19 @@ function App() {
                   ) : (
                     <span>Sem vínculo com o C.R.I.S.</span>
                   )}
-                  <button type="button" onClick={() => duplicateCharacter(character)} disabled={isSaving}>Duplicar</button>
+                  <div className="card-footer-actions">
+                    <button
+                      type="button"
+                      onClick={() => exportCharacter(character)}
+                      aria-label={`Exportar JSON de ${character.name}`}
+                      title="Baixar JSON desta ficha"
+                    >
+                      Exportar JSON
+                    </button>
+                    <button type="button" onClick={() => duplicateCharacter(character)} disabled={isSaving}>
+                      Duplicar
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}

@@ -35,6 +35,20 @@ test("mantém compatibilidade com fichas v2 sem os novos campos opcionais", () =
   assert.equal(restored.characters[0].name, "Agente legado");
 });
 
+test("restaura um JSON exportado para uma única ficha", () => {
+  const character = rules.createBlankOrderCharacter("Agente recuperável");
+  const backup = storage.createCharacterBackup({
+    version: 2,
+    characters: [character],
+    archivedCharacters: [],
+  });
+
+  const restored = storage.parseCharacterBackup(JSON.stringify(backup));
+
+  assert.deepEqual(restored.characters, [character]);
+  assert.deepEqual(restored.archivedCharacters, []);
+});
+
 test("reconhece um poder conhecido importado e aplica seu efeito sem texto de regra", () => {
   const character = rules.createBlankOrderCharacter();
   character.className = "Combatente";
