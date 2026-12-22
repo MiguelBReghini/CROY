@@ -1,0 +1,9 @@
+node_modules
+dist
+.vite
+.vercel
+.env
+.env.*
+!.env.example
+/2026-12-21 20-02-25.mp4
+/ordem-paranormal-rpg-v1-3.pdf

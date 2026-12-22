@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  color: #f2efe9;
+  background: #171513;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+}
+
+main {
+  padding: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #c7a77b;
+  font: 500 10px "Consolas", monospace;
+  letter-spacing: .12em;
+}
+
+h1 {
+  margin: 0 0 9px;
+  font-size: 18px;
+}
+
+.description, .privacy, #status {
+  color: #aaa49b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  min-height: 38px;
+  margin: 5px 0;
+  border: 0;
+  border-radius: 6px;
+  background: #c7a77b;
+  color: #171410;
+  font: 600 12px "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+#status {
+  min-height: 36px;
+  margin: 10px 0;
+}
+
+.privacy {
+  margin: 0;
+  color: #827c73;
+  font-size: 10px;
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Ponte local C.R.I.S. — RPG Atlas",
+  "version": "0.1.0",
+  "description": "Copia os campos visíveis de uma ficha do C.R.I.S. para importação local no RPG Atlas.",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
