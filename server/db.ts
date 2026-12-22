@@ -1,5 +1,5 @@
 import { MongoClient, type Db, type MongoClientOptions } from "mongodb";
-import { ApiError } from "./http";
+import { ApiError } from "./http.js";
 
 type MongoGlobals = typeof globalThis & {
   __rpgAtlasMongoClient?: Promise<MongoClient>;

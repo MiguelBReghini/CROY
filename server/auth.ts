@@ -6,8 +6,8 @@ import {
 } from "node:crypto";
 import { ObjectId } from "mongodb";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { ApiError } from "./http";
-import { getDatabase } from "./db";
+import { ApiError } from "./http.js";
+import { getDatabase } from "./db.js";
 
 const SESSION_COOKIE = "rpg_atlas_session";
 const SESSION_SECONDS = 7 * 24 * 60 * 60;

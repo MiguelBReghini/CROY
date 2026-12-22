@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireAuthenticatedUser } from "../../server/auth";
-import { handleApiError, requireMethod } from "../../server/http";
+import { requireAuthenticatedUser } from "../../server/auth.js";
+import { handleApiError, requireMethod } from "../../server/http.js";
 
 export default async function currentUser(request: VercelRequest, response: VercelResponse): Promise<void> {
   try {

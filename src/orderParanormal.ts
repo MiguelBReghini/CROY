@@ -10,7 +10,7 @@ import {
   ORDER_ITEM_CATALOG,
   ORDER_POWER_CATALOG,
   ORDER_RITUAL_CATALOG,
-} from "./orderParanormalCatalog";
+} from "./orderParanormalCatalog.js";
 
 export const ATTRIBUTE_LABELS: Record<AttributeKey, string> = {
   agi: "Agilidade",

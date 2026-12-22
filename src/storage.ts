@@ -1,4 +1,4 @@
-import { createBlankOrderCharacter } from "./orderParanormal";
+import { createBlankOrderCharacter } from "./orderParanormal.js";
 import type {
   CharacterBackup,
   CharacterSource,

@@ -5,15 +5,15 @@ import {
   compareSecret,
   hashPassword,
   setSessionCookie,
-} from "../../server/auth";
-import { getDatabase } from "../../server/db";
+} from "../../server/auth.js";
+import { getDatabase } from "../../server/db.js";
 import {
   ApiError,
   assertSameOrigin,
   handleApiError,
   readJsonBody,
   requireMethod,
-} from "../../server/http";
+} from "../../server/http.js";
 
 interface UserDocument {
   _id: ObjectId;

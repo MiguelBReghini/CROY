@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { parseCharacterBackup } from "../src/storage";
-import { requireAuthenticatedUser } from "../server/auth";
-import { getDatabase } from "../server/db";
+import { parseCharacterBackup } from "../src/storage.js";
+import { requireAuthenticatedUser } from "../server/auth.js";
+import { getDatabase } from "../server/db.js";
 import {
   ApiError,
   assertSameOrigin,
   handleApiError,
   readJsonBody,
   requireMethod,
-} from "../server/http";
+} from "../server/http.js";
 
 interface CharacterStoreDocument {
   _id: string;

@@ -4,9 +4,9 @@ import {
   assertSessionConfiguration,
   setSessionCookie,
   verifyPassword,
-} from "../../server/auth";
-import { getDatabase } from "../../server/db";
-import { ApiError, assertSameOrigin, handleApiError, readJsonBody, requireMethod } from "../../server/http";
+} from "../../server/auth.js";
+import { getDatabase } from "../../server/db.js";
+import { ApiError, assertSameOrigin, handleApiError, readJsonBody, requireMethod } from "../../server/http.js";
 
 interface UserDocument {
   _id: ObjectId;
