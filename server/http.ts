@@ -95,6 +95,9 @@ export function handleApiError(response: VercelResponse, error: unknown): void {
     return;
   }
 
-  console.error("Falha na API:", error instanceof Error ? error.name : "erro desconhecido");
+  const details = error instanceof Error
+    ? `${error.name}: ${error.message.replace(/mongodb(?:\+srv)?:\/\/[^\s"'<>]+/gi, "[URI MongoDB redigida]")}`
+    : "erro desconhecido";
+  console.error(`Falha na API: ${details}`);
   response.status(500).json({ error: "Não foi possível concluir a solicitação." });
 }
